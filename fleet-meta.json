@@ -1,0 +1,12 @@
+{
+ "built": "2026-12-14",
+ "registrations": 56020,
+ "airframes": 56215,
+ "withBuildDate": 12570,
+ "estimatedBuildDate": 15598,
+ "sources": {
+  "adsbx": 46034,
+  "opensky": 51048
+ },
+ "stamp": "2026-12-14T13:30Z"
+}

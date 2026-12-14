@@ -1,0 +1,30 @@
+name: Refresh fleet data
+
+on:
+  schedule:
+    - cron: '23 4 3 * *'   # 3rd of every month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fleet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build fleet data
+        env:
+          FLEET_OUT: .
+        run: python scripts/build-fleet.py
+      - name: Publish if changed
+        run: |
+          git config user.name "contrail-bot"
+          git config user.email "contrail-bot@users.noreply.github.com"
+          git add fleet.txt fleet-meta.json
+          if git diff --cached --quiet -- fleet.txt; then echo "No change in fleet data"; exit 0; fi
+          git commit -m "Fleet data $(date -u +%Y-%m-%d)"
+          git push
